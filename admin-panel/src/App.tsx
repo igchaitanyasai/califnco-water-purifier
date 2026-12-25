@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useState, useEffect } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword } from 'firebase/auth';
 import type { User } from 'firebase/auth';
@@ -64,7 +65,7 @@ function App() {
     );
   }
 
-  const pages: Record<string, JSX.Element> = {
+  const pages: Record<string, ReactNode> = {
     dashboard: <Dashboard />,
     orders: <Orders />,
     dealers: <Dealers />,

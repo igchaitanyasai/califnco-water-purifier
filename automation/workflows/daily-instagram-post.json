@@ -1,0 +1,175 @@
+{
+  "name": "Daily Instagram Product Post",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 10 * * *" }]
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [250, 300],
+      "typeVersion": 1.2
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": "YOUR_GOOGLE_SHEET_ID",
+        "sheetName": "Sheet1",
+        "options": { "range": "A:F" }
+      },
+      "name": "Read Product Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [450, 300],
+      "typeVersion": 4.1,
+      "notes": "Replace YOUR_GOOGLE_SHEET_ID with your actual Google Sheet ID. Sheet columns: id, name, category, description, price, posted"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{ $json.posted }}", "value2": "false" }]
+        }
+      },
+      "name": "Filter Unposted",
+      "type": "n8n-nodes-base.filter",
+      "position": [650, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": { "maxItems": 1 }
+      },
+      "name": "Pick First",
+      "type": "n8n-nodes-base.limit",
+      "position": [850, 300],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "llama-3.3-70b-versatile"
+            },
+            {
+              "name": "messages",
+              "value": "=[{\"role\":\"user\",\"content\":\"Write an engaging Instagram caption for this water purifier product: {{ $json.name }} - {{ $json.description }}. Price: ₹{{ $json.price }}. Include 8-10 relevant hashtags. Keep it under 200 characters for the caption part. Format: caption text followed by hashtags on a new line.\"}]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Generate Caption (Groq)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1050, 200],
+      "typeVersion": 4.1,
+      "notes": "Uses Groq API with Llama 3.3 70B for fast caption generation. Set up HTTP Header Auth credential with: Name=Authorization, Value=Bearer YOUR_GROQ_API_KEY"
+    },
+    {
+      "parameters": {
+        "url": "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "=Professional product photography of {{ $json.name }}, water purifier product, clean white background, studio lighting, high quality, commercial photography, 4k"
+            }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "file" } } }
+      },
+      "name": "Generate Image (HuggingFace)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1050, 400],
+      "typeVersion": 4.1,
+      "notes": "Uses Stable Diffusion XL for product image generation. Set up HTTP Header Auth credential with: Name=Authorization, Value=Bearer YOUR_HF_TOKEN"
+    },
+    {
+      "parameters": {
+        "url": "https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/image/upload",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "file", "value": "={{ $binary.data.base64 }}" },
+            { "name": "upload_preset", "value": "YOUR_UPLOAD_PRESET" }
+          ]
+        }
+      },
+      "name": "Upload to Cloudinary",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1250, 400],
+      "typeVersion": 4.1,
+      "notes": "Replace YOUR_CLOUD_NAME and YOUR_UPLOAD_PRESET with your Cloudinary values"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v18.0/YOUR_IG_USER_ID/media",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "image_url", "value": "={{ $json.secure_url }}" },
+            { "name": "caption", "value": "={{ $('Generate Caption (Groq)').item.json.choices[0].message.content }}" },
+            { "name": "access_token", "value": "YOUR_META_ACCESS_TOKEN" }
+          ]
+        }
+      },
+      "name": "Create IG Media Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1450, 300],
+      "typeVersion": 4.1,
+      "notes": "Replace YOUR_IG_USER_ID and YOUR_META_ACCESS_TOKEN"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v18.0/YOUR_IG_USER_ID/media_publish",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "creation_id", "value": "={{ $json.id }}" },
+            { "name": "access_token", "value": "YOUR_META_ACCESS_TOKEN" }
+          ]
+        }
+      },
+      "name": "Publish to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1650, 300],
+      "typeVersion": 4.1
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3000/api/sendImage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "chatId", "value": "status@broadcast" },
+            { "name": "file.url", "value": "={{ $('Upload to Cloudinary').item.json.secure_url }}" },
+            { "name": "caption", "value": "={{ $('Generate Caption (Groq)').item.json.choices[0].message.content }}" }
+          ]
+        }
+      },
+      "name": "Post WhatsApp Status (WAHA)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1650, 500],
+      "typeVersion": 4.1,
+      "notes": "BONUS: Posts to WhatsApp Status via WAHA running locally on port 3000"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": { "main": [[{ "node": "Read Product Sheet", "type": "main", "index": 0 }]] },
+    "Read Product Sheet": { "main": [[{ "node": "Filter Unposted", "type": "main", "index": 0 }]] },
+    "Filter Unposted": { "main": [[{ "node": "Pick First", "type": "main", "index": 0 }]] },
+    "Pick First": { "main": [[{ "node": "Generate Caption (Groq)", "type": "main", "index": 0 }, { "node": "Generate Image (HuggingFace)", "type": "main", "index": 0 }]] },
+    "Generate Image (HuggingFace)": { "main": [[{ "node": "Upload to Cloudinary", "type": "main", "index": 0 }]] },
+    "Upload to Cloudinary": { "main": [[{ "node": "Create IG Media Container", "type": "main", "index": 0 }]] },
+    "Create IG Media Container": { "main": [[{ "node": "Publish to Instagram", "type": "main", "index": 0 }, { "node": "Post WhatsApp Status (WAHA)", "type": "main", "index": 0 }]] }
+  }
+}

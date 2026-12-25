@@ -1,0 +1,31 @@
+id,name,category,description,price,posted
+p1,AquaPure RO+UV 7L,purifier,Advanced 7-stage RO+UV water purifier with mineral cartridge for home use,12999,false
+p2,CrystalClear RO 10L,purifier,High-capacity 10L RO purifier with copper infusion and smart LED indicator,15999,false
+p3,PureFlow UV 5L,purifier,Compact UV water purifier for municipal water with zero water wastage,6999,false
+p4,AquaGuard Pro 8L,purifier,Premium 8-stage purification with alkaline boost technology,18999,false
+p5,SlimLine Wall-Mount RO 6L,purifier,Space-saving wall-mounted RO purifier with auto-flush system,10999,false
+d1,CoolDrop Hot & Cold Dispenser,dispenser,Floor-standing hot and cold water dispenser with bottom-loading design,8999,false
+d2,OfficePro Countertop Dispenser,dispenser,Compact countertop water dispenser with instant heating,5499,false
+pm1,BoostPump 0.5 HP,pump,Automatic pressure booster pump for low-pressure areas,3499,false
+pm2,SubPump 1HP Submersible,pump,1 HP submersible pump for bore wells up to 150 feet,7999,false
+f1,SedimentPro 10 Pre-Filter,filter,10-inch sediment pre-filter cartridge removes sand and rust,299,false
+f4,RO Membrane 75 GPD,filter,Replacement RO membrane compatible with most home systems,1299,false
+s12,Complete RO Service Kit,spare,All-in-one service kit with 3 filters and membrane,1999,false
+p8,AquaElite Smart RO 9L,purifier,IoT-enabled purifier with app control and filter life alerts,22999,false
+p10,IndustrialPure Commercial RO 25L,purifier,Commercial-grade RO system for offices and restaurants,35999,false
+d3,AquaChill 3-Tap Dispenser,dispenser,Three-tap water dispenser with stainless steel tank,11999,false
+pm3,SolarPump DC Solar Water Pump,pump,Solar-powered DC water pump for rural applications,12999,false
+f5,RO Membrane 100 GPD,filter,High-flow 100 GPD RO membrane for faster purification,1599,false
+s5,RO Tap Chrome Faucet,spare,Chrome-plated RO tap with ceramic disc valve,199,false
+p6,EcoSmart Gravity Purifier 12L,purifier,Non-electric gravity-based purifier with UF membrane,3499,false
+p11,FreshDrop Alkaline RO 7L,purifier,Alkaline RO purifier maintaining pH 8.5+ for healthier water,16499,false
+d5,SmartDispense Touchless Dispenser,dispenser,Touchless infrared sensor water dispenser,7499,false
+pm5,MiniPump RO Booster,pump,Replacement booster pump for RO purifiers universal fit,899,false
+f7,Alkaline Filter Cartridge,filter,Alkaline filter raising pH to 8.5+ with antioxidants,899,false
+s8,TDS Meter Digital,spare,Digital TDS meter measuring 0-9999 ppm,199,false
+p7,TankPure Under-Sink RO 8L,purifier,Under-sink RO with dedicated faucet for clean kitchen look,14999,false
+p12,HydroMax Stainless Steel RO 8L,purifier,Premium stainless steel body RO with mineral retention,19999,false
+d7,ProChill Commercial Dispenser 50L,dispenser,High-capacity commercial dispenser for offices,24999,false
+pm7,AgroPump 2HP Centrifugal,pump,Heavy-duty centrifugal pump for agriculture,9999,false
+f3,UF Hollow Fiber Membrane,filter,Ultra-filtration membrane for bacteria removal,799,false
+s4,SMPS Adapter 24V 2.5A,spare,Universal power adapter for RO purifiers,399,false

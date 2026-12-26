@@ -69,7 +69,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "position": [1050, 200],
       "typeVersion": 4.1,
-      "notes": "Uses Groq API with Llama 3.3 70B for fast caption generation. Set up HTTP Header Auth credential with: Name=Authorization, Value=Bearer YOUR_GROQ_API_KEY"
+      "notes": "Uses Groq API with Llama 3.3 70B for fast caption generation. HTTP Header Auth: Name=Authorization, Value=Bearer YOUR_GROQ_API_KEY"
     },
     {
       "parameters": {
@@ -91,11 +91,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "position": [1050, 400],
       "typeVersion": 4.1,
-      "notes": "Uses Stable Diffusion XL for product image generation. Set up HTTP Header Auth credential with: Name=Authorization, Value=Bearer YOUR_HF_TOKEN"
+      "notes": "Uses Stable Diffusion XL for product image generation. HTTP Header Auth: Name=Authorization, Value=Bearer YOUR_HUGGINGFACE_TOKEN"
     },
     {
       "parameters": {
-        "url": "https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/image/upload",
+        "url": "https://api.cloudinary.com/v1_1/hd036id5/image/upload",
         "sendBody": true,
         "bodyParameters": {
           "parameters": [
@@ -108,7 +108,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "position": [1250, 400],
       "typeVersion": 4.1,
-      "notes": "Replace YOUR_CLOUD_NAME and YOUR_UPLOAD_PRESET with your Cloudinary values"
+      "notes": "Cloud name: hd036id5. Create an unsigned upload preset in Cloudinary Settings > Upload"
     },
     {
       "parameters": {

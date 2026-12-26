@@ -20,4 +20,8 @@ services:
       - "3000:3000"
     environment:
       - WHATSAPP_DEFAULT_ENGINE=WEBJS
+      - WAHA_API_KEY=your_waha_api_key
+      - WAHA_DASHBOARD_ENABLED=true
+      - WAHA_DASHBOARD_USERNAME=admin
+      - WAHA_DASHBOARD_PASSWORD=your_dashboard_password
     restart: unless-stopped
